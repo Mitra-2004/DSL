@@ -1,3 +1,10 @@
+# Customer account ID search
+
+This Python example compares linear search with binary search over a sample list of customer IDs. Run the code below in Python 3 and enter an integer ID (for example, `2004` for a match or `9999` for a miss).
+
+Linear search takes O(n) time. Binary search takes O(log n) comparisons on sorted data, but this example sorts the input list in place before searching, so the complete binary-search function also incurs sorting cost and changes the original list order.
+
+```python
 customer_ids = [1001,2004, 2400,1491, 1233, 1456, 1981]
 
 def linear_search(ids, target_id):
@@ -29,3 +36,4 @@ print("ID Found ✅" if found_linear else "ID Not Found ❌")
 found_binary = binary_search(customer_ids, search_id)
 print("\nUsing Binary Search:")
 print("ID Found ✅" if found_binary else "ID Not Found ❌")
+```
