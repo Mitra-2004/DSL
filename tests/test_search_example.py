@@ -2,6 +2,7 @@
 import ast
 from pathlib import Path
 import unittest
+from itertools import product
 
 README = Path(__file__).resolve().parents[1] / 'README.md'
 source = README.read_text(encoding='utf-8').split('```python\n', 1)[1].split('```', 1)[0]
@@ -18,6 +19,13 @@ class SearchTests(unittest.TestCase):
             for name in ('linear_search', 'binary_search'):
                 with self.subTest(values=values, target=target, algorithm=name):
                     self.assertEqual(namespace[name](values.copy(), target), target in values)
+
+    def test_exhaustive_small_lists(self):
+        for size in range(5):
+            for values in product(range(-1, 2), repeat=size):
+                for target in range(-2, 3):
+                    for name in ('linear_search', 'binary_search'):
+                        self.assertEqual(namespace[name](list(values), target), target in values)
 
     def test_sorting_side_effect(self):
         values = [7, 2, 9]
