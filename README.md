@@ -41,3 +41,5 @@ print("ID Found ✅" if found_binary else "ID Not Found ❌")
 ## Run regression tests
 
 From the repository root, run `python -m unittest discover -s tests -v`. The tests extract the two search functions from the example without running its interactive prompt, compare results with Python membership checks, and verify the documented in-place sorting behavior.
+
+For trade-offs when searching repeatedly, see [search strategy selection](docs/search-strategy-selection.md).
