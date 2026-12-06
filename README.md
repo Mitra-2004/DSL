@@ -45,3 +45,5 @@ From the repository root, run `python -m unittest discover -s tests -v`. The tes
 For trade-offs when searching repeatedly, see [search strategy selection](docs/search-strategy-selection.md).
 
 For the correctness argument and empty-list boundary case, see [binary search invariant](docs/binary-search-invariant.md).
+
+The [boundary regression tests](tests/test_search_boundaries.py) also compare both algorithms on empty, singleton and duplicate-containing lists, including negative IDs and targets outside the input range.
