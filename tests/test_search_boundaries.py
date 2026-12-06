@@ -18,3 +18,16 @@ class SearchBoundaryTests(unittest.TestCase):
                 for name in ("linear_search", "binary_search"):
                     with self.subTest(values=values, target=target, algorithm=name):
                         self.assertEqual(f[name](values.copy(), target), target in values)
+
+    def test_input_order_contract(self):
+        f = functions()
+        values = [9, 1, 4, 1]
+        original = values.copy()
+        for target in (4, 100):
+            with self.subTest(target=target):
+                linear_values = original.copy()
+                f["linear_search"](linear_values, target)
+                self.assertEqual(linear_values, original)
+                binary_values = original.copy()
+                f["binary_search"](binary_values, target)
+                self.assertEqual(binary_values, sorted(original))
