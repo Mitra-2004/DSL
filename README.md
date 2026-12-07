@@ -47,3 +47,5 @@ For trade-offs when searching repeatedly, see [search strategy selection](docs/s
 For the correctness argument and empty-list boundary case, see [binary search invariant](docs/binary-search-invariant.md).
 
 The [boundary regression tests](tests/test_search_boundaries.py) also compare both algorithms on empty, singleton and duplicate-containing lists, including negative IDs and targets outside the input range.
+
+For interactive input retry and EOF handling, see [search input validation](docs/search-input-validation.md).
