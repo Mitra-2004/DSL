@@ -1,0 +1,3 @@
+# Counting search comparisons
+
+Use the sorted IDs `[1, 3, 5, 7, 9]` and target `9`. Linear search checks five IDs. Binary search checks 5, 7, then 9. For absent target `8`, binary search checks 5, 7, then 9 and stops when low exceeds high. Count midpoint visits rather than individual Python equality and ordering operators. Repeat with target 1 to show how early matches can favor linear search. Exclude sorting from the midpoint count and report its cost separately.
