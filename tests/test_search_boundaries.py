@@ -31,3 +31,13 @@ class SearchBoundaryTests(unittest.TestCase):
                 binary_values = original.copy()
                 f["binary_search"](binary_values, target)
                 self.assertEqual(binary_values, sorted(original))
+
+    def test_small_sequences_exhaustively(self):
+        from itertools import product
+        f = functions()
+        for size in range(5):
+            for values in product(range(-1, 2), repeat=size):
+                for target in range(-2, 3):
+                    for name in ('linear_search', 'binary_search'):
+                        with self.subTest(values=values, target=target, algorithm=name):
+                            self.assertEqual(f[name](list(values), target), target in values)
