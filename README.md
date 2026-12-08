@@ -49,3 +49,7 @@ For the correctness argument and empty-list boundary case, see [binary search in
 The [boundary regression tests](tests/test_search_boundaries.py) also compare both algorithms on empty, singleton and duplicate-containing lists, including negative IDs and targets outside the input range.
 
 For interactive input retry and EOF handling, see [search input validation](docs/search-input-validation.md).
+
+## Complexity of repeated lookups
+
+For k searches over n IDs, sorting once and then using binary search costs O(n log n + k log n) in the worst case, compared with O(kn) for repeated linear scans. The current example sorts inside each call; move sorting outside the search loop if the same dataset is queried repeatedly.
