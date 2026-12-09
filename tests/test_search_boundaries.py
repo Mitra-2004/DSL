@@ -41,3 +41,12 @@ class SearchBoundaryTests(unittest.TestCase):
                     for name in ('linear_search', 'binary_search'):
                         with self.subTest(values=values, target=target, algorithm=name):
                             self.assertEqual(f[name](list(values), target), target in values)
+
+    def test_sort_preserves_multiset(self):
+        from collections import Counter
+        f = functions()
+        values = [3, -5, 3, 0, -5]
+        original = Counter(values)
+        f["binary_search"](values, 99)
+        self.assertEqual(Counter(values), original)
+        self.assertEqual(values, sorted(values))
